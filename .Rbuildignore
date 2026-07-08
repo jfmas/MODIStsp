@@ -31,3 +31,5 @@
 ^doc$
 ^Meta$
 ^CRAN-SUBMISSION$
+^tools$
+^\.claude$
