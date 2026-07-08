@@ -198,9 +198,11 @@ The last tab allows specifying some options concerning processing, and the outpu
 
 Select the method to be used for download. Available choices are: 
 
-1.  **http**: download through http from NASA lpdaac http archive (http://e4ftl01.cr.usgs.gov). 
-This requires providing a user name and password, which can be obtained by registering 
-an account at the address [https://urs.earthdata.nasa.gov/profile](https://urs.earthdata.nasa.gov/profile);
+1.  **http**: download from the NASA Earthdata Cloud, with granules discovered through the
+NASA CMR (the legacy LP DAAC Data Pool at `e4ftl01.cr.usgs.gov` was retired for MODIS on
+2025-06-30). This requires providing an **Earthdata Login token** in the "Earthdata Token"
+field, which can be generated (after registering an account) at
+[https://urs.earthdata.nasa.gov/](https://urs.earthdata.nasa.gov/) via *Generate Token*;
 
 2.  **offline**: this option allows to process/reprocess HDF files already available 
 on the user's PC without downloading from NASA -- useful if the user already has an

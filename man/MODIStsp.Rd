@@ -18,8 +18,7 @@ MODIStsp(
   sensor = NULL,
   download_server = NULL,
   downloader = NULL,
-  user = NULL,
-  password = NULL,
+  token = NULL,
   download_range = NULL,
   start_date = NULL,
   end_date = NULL,
@@ -101,11 +100,13 @@ download. Default: "http"}
 \item{downloader}{download_server \code{character ["http" | "aria2"]} downloader to be used,
 Default: "http"}
 
-\item{user}{\code{character} Username for NASA http server.
-(\href{https://urs.earthdata.nasa.gov/home}{urs.earthdata.nasa.gov/home}).}
-
-\item{password}{\code{character} Password for NASA http server
-(\href{https://urs.earthdata.nasa.gov/home}{urs.earthdata.nasa.gov/home}).}
+\item{token}{\code{character} Earthdata Login bearer token, used to authenticate
+downloads from the NASA Earthdata Cloud. Generate one (after registering)
+at \href{https://urs.earthdata.nasa.gov/}{urs.earthdata.nasa.gov} via
+\emph{Generate Token}. If NULL (the default), the value of the environment
+variable \code{EARTHDATA_TOKEN} is used, if set. Note: since NASA retired the
+LP DAAC Data Pool for MODIS (2025-06-30), a token replaces the former
+\code{user}/\code{password} credentials.}
 
 \item{download_range}{\code{character ["Full" | "Seasonal"]} If "full", all the
 available images between the starting and the ending dates are downloaded;
@@ -259,8 +260,7 @@ if (is_hdf4_supported) {
     bandsel = c("EVI", "NDVI"),
     quality_bandsel = "QA_usef",
     indexes_bandsel = "SR",
-    user = "mstp_test" ,
-    password = "MSTP_test_01",
+    token = Sys.getenv("EARTHDATA_TOKEN"),
     start_date = "2020.06.01",
     end_date = "2020.06.15",
     verbose = FALSE,

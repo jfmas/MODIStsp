@@ -32,8 +32,7 @@ shiny::observeEvent(input$load_opts, {
       general_opts$selplat    <- opts$sensor
       shiny::updateSelectInput(session, "selplat",   selected = opts$sensor)
       shiny::updateSelectInput(session, "down_meth", selected = opts$download_server)
-      shiny::updateTextInput(session,   "user", value = opts$user)
-      shiny::updateTextInput(session,   "password",  value = opts$password)
+      shiny::updateTextInput(session,   "token", value = opts$token)
 
       shiny::updateSelectInput(session, "downloader", selected = opts$downloader)
       shiny::updateSelectInput(session, "download_range",  selected = opts$date_seas)

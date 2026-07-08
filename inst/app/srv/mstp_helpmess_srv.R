@@ -244,34 +244,19 @@ shiny::observeEvent(input$help_downmeth, {
   ))
 })
 
-# user ----
-shiny::observeEvent(input$help_user, {
+# token ----
+shiny::observeEvent(input$help_token, {
   shiny::showModal(shiny::modalDialog(
-    title = "User",
+    title = "Earthdata Token",
    shiny::p(shiny::HTML(
-      "Provide your <strong>earthdata</strong> user name." ,
+      "Provide your <strong>Earthdata Login</strong> bearer token, used to",
+      "authenticate downloads from the NASA Earthdata Cloud."
     )),
    shiny::p(shiny::HTML(
-     "You can create an earthdata account at:",
-     "<a href='https://urs.earthdata.nasa.gov/home'",
-     "target='_blank'>https://urs.earthdata.nasa.gov/home</a>."
-   )),
-    easyClose = TRUE,
-    footer = NULL
-  ))
-})
-
-# password ----
-shiny::observeEvent(input$help_password, {
-  shiny::showModal(shiny::modalDialog(
-    title = "User",
-   shiny::p(shiny::HTML(
-      "Provide your <strong>earthdata</strong> password." ,
-    )),
-   shiny::p(shiny::HTML(
-     "You can create an earthdata account at:",
-     "<a href='https://urs.earthdata.nasa.gov/home'",
-     "target='_blank'>https://urs.earthdata.nasa.gov/home</a>."
+     "Register (if needed) and generate a token at:",
+     "<a href='https://urs.earthdata.nasa.gov/'",
+     "target='_blank'>https://urs.earthdata.nasa.gov/</a>",
+     "(profile menu &rarr; <em>Generate Token</em>)."
    )),
     easyClose = TRUE,
     footer = NULL

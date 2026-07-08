@@ -34,11 +34,10 @@ shinygui_saveopts <- function(input, prod_opt_list, rv) {
   }
   # Retrieve download method and authentication ----
   opts$download_server <- input$down_meth
-  opts$user            <- input$user
-  opts$password        <- input$password
+  opts$token           <- input$token
 
-  if (opts$download_server == "http" & any((c(opts$user, opts$password) == ""))) {
-    return("Please provide your earthdata username and password!")
+  if (opts$download_server == "http" & (is.null(opts$token) || opts$token == "")) {
+    return("Please provide your Earthdata Login token!")
   }
   opts$downloader      <- input$downloader
   opts$download_range  <- input$download_range

@@ -115,10 +115,10 @@ ________________________________________________________________________________
 
 #### -  On 'http' download, files are not getting downloaded, OR you get 'timeout' problems
 
-1. Visit your [earthdata "profile" page](https://urs.earthdata.nasa.gov/profile), click on "My Applications" and *ensure that "LP DAAC Data Pool" is authorized*. If not, click on "Approve More Applications", search for it in the list and approve it.
-2. Verify that the **username and password** you provided are correct (Those can be obtained by **registering an account** at: https://urs.earthdata.nasa.gov/profile.);
-3. _Is it Wednesday ???_ If so, NASA http server may be down for maintenance. **Try switching to "ftp" download**;
-3. In some cases, access to the http server seems to be not allowed (we don't know why - maybe firewalling). **Try switching to ftp download**.
+1. Verify that the **Earthdata Login token** you provided is valid. A token can be generated (after **registering an account** at https://urs.earthdata.nasa.gov/) from the profile menu &rarr; *Generate Token*. You can pass it via the `token` argument or the `EARTHDATA_TOKEN` environment variable.
+2. Visit your [earthdata "profile" page](https://urs.earthdata.nasa.gov/profile), click on "My Applications" and *ensure that "LP DAAC" is authorized*. If not, click on "Approve More Applications", search for it in the list and approve it.
+3. Since **2025-06-30 NASA retired the LP DAAC Data Pool for MODIS** (and the legacy OPeNDAP on 2025-09-19). MODIS Collection 6.1 is now distributed through the **NASA Earthdata Cloud** and discovered through the CMR; MODIStsp queries these automatically. If discovery fails, the CMR service (`cmr.earthdata.nasa.gov`) may be temporarily unavailable — try again later.
+4. If you're behind a **proxy or firewall**, downloads from `data.lpdaac.earthdatacloud.nasa.gov` (and the redirect to AWS S3/CloudFront) may be blocked — see the proxy note below.
 
 #### - Files are not getting downloaded on either "http" or "ftp", and you get continuous 'timeout' problems
 

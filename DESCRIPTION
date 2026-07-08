@@ -48,7 +48,7 @@ Imports:
     data.table (>= 1.9.6),
     gdalUtilities,
     geojsonio, 
-    httr (>= 1.4.2),
+    httr2 (>= 1.0.0),
     jsonlite,
     parallel,
     raster (>= 3.3.13),

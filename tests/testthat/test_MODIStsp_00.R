@@ -17,11 +17,12 @@ test_that(
                                  package = "MODIStsp"),
       gui = FALSE), "Unable to read the provided options")
 
-    # # Credentials for earthdata login for http download are wrong
-    # # TEST DEACTIVATED because, in some cases, downloading HDFs is possible
-    # # even without autentication
+    # # Invalid Earthdata Login token for http download
+    # # TEST DEACTIVATED because it requires network access to the NASA
+    # # Earthdata Cloud (skipped on CRAN/CI).
     # expect_error(MODIStsp(
     #   opts_file = system.file("testdata/test05a.json",
-    #                              package = "MODIStsp"), over,
-    #   gui = FALSE, n_retries = 2), "Username and/or password are not valid")
+    #                              package = "MODIStsp"),
+    #   gui = FALSE, token = "invalid-token", n_retries = 2),
+    #   "Earthdata authentication failed")
   })

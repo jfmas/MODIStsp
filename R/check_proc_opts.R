@@ -36,8 +36,7 @@ check_proc_opts <- function(proc_opts) {
   assertthat::see_if(o$downloader %in% c("http", "aria2"),
                      msg = "`download_server` must be 'http' or 'aria2'")
 
-  assertthat::see_if(assertthat::is.string(o$user))
-  assertthat::see_if(assertthat::is.string(o$password))
+  assertthat::see_if(assertthat::is.string(o$token))
 
   assertthat::see_if(o$download_range %in% c("Full", "Seasonal"),
                      msg = "`download_range` must be 'Full' or 'Seasonal'")

@@ -3,11 +3,9 @@
 observe({
   req(input$down_meth)
   if(input$down_meth == "http") {
-    shinyjs::enable("user")
-    shinyjs::enable("password")
+    shinyjs::enable("token")
   } else {
-    shinyjs::disable("user")
-    shinyjs::disable("password")
+    shinyjs::disable("token")
   }
 })
 

@@ -1,5 +1,19 @@
 # MODIStsp dev
 
+## Major changes
+- Migrate the download backend to the NASA Earthdata Cloud. NASA retired the LP
+  DAAC Data Pool for MODIS on 2025-06-30 (and legacy OPeNDAP on 2025-09-19), which
+  broke the previous HTML directory-listing discovery and download. Granules are now
+  discovered via the NASA Common Metadata Repository (CMR, provider `LPCLOUD`) and
+  downloaded over HTTPS from the Earthdata Cloud.
+- **Authentication change (breaking):** the `user`/`password` arguments are replaced
+  by a single `token` argument, an Earthdata Login bearer token (generate one at
+  https://urs.earthdata.nasa.gov/ via *Generate Token*). It also falls back to the
+  `EARTHDATA_TOKEN` environment variable. The GUI now exposes a single "Earthdata
+  Token" field instead of user/password.
+- New internal helper `get_mod_granules_cmr()` encapsulating CMR queries; `httr` is
+  replaced by `httr2`.
+
 - interim mods to record maintainer change (mdsumner), tagged at master branch v2.1.0.9001
 
 # MODIStsp 2.1.0

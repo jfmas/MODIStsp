@@ -189,10 +189,9 @@ MODIStsp(
   selprod         = "Vegetation_Indexes_16Days_1Km (M*D13A2)",
   bandsel         = c("EVI", "NDVI"), 
   quality_bandsel = "QA_usef", 
-  indexes_bandsel = "SR", 
-  user            = "mstp_test" ,
-  password        = "MSTP_test_01",
-  start_date      = "2020.06.01", 
+  indexes_bandsel = "SR",
+  token           = Sys.getenv("EARTHDATA_TOKEN"),
+  start_date      = "2020.06.01",
   end_date        = "2020.06.15", 
   verbose         = FALSE,
   parallel        = FALSE

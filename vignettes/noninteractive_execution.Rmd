@@ -15,7 +15,9 @@ This allows to exploit `{MODIStsp}` functionalities within generic `R` processin
 
 All processing parameters can be set in the call to `MODIStsp()`. Mandatory 
 parameters are `selprod` (specifying the MODIS product), (one of) `bandsel`, `quality_bandsel` or `indexes_bandsel` (that specify the desired output layers), `out_folder`, `start_date` and `end_date`. 
-`user` and `password` are also needed if `download_server` is not equal to `"offline"`.
+An Earthdata Login `token` is also needed if `download_server` is not equal to `"offline"` (see the note below).
+
+Since NASA retired the LP DAAC Data Pool for MODIS (2025-06-30), downloads go through the **NASA Earthdata Cloud** and are authenticated with an **Earthdata Login bearer token** instead of the former username/password. Generate one (after registering at [urs.earthdata.nasa.gov](https://urs.earthdata.nasa.gov/)) from the profile menu &rarr; *Generate Token*, then pass it via the `token` argument or set the `EARTHDATA_TOKEN` environment variable.
 
 The new function `MODIStsp_get_prodlayers()` allows easily retrieving the 
 names of products and available layers based on product code, such as in: 
@@ -43,10 +45,9 @@ MODIStsp(gui             = FALSE,
          selprod         = "Vegetation_Indexes_16Days_1Km (M*D13A2)",
          bandsel         = c("EVI", "NDVI"), 
          quality_bandsel = "QA_usef", 
-         indexes_bandsel = "SR", 
-         user            = "mstp_test" ,
-         password        = "MSTP_test_01",
-         start_date      = "2020.06.01", 
+         indexes_bandsel = "SR",
+         token           = Sys.getenv("EARTHDATA_TOKEN"),
+         start_date      = "2020.06.01",
          end_date        = "2020.06.15", 
          verbose         = FALSE)
 

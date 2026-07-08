@@ -27,21 +27,12 @@ shinydashboard::tabItem(
         shiny::div(
           style = "display:inline-block;vertical-align:top;padding:1px;margin-right:15px",
           shiny::textInput(
-            "user",
+            "token",
             label = shiny::span(
-              "User Name\u2000",
-              shiny::actionLink("help_user", shiny::icon("question-circle"))
-            ), "")
+              "Earthdata Token\u2000",
+              shiny::actionLink("help_token", shiny::icon("question-circle"))
+            ), "", width = "420px")
         )
-      ),
-      shiny::div(
-        style = "display:inline-block;vertical-align:top;padding:1px;margin-right:15px",
-        shiny::textInput(
-          "password",
-          label = shiny::span(
-            "Password\u2000",
-            shiny::actionLink("help_password", shiny::icon("question-circle"))
-          ), "")
       ),
       shiny::div(
         style = "display:inline-block;vertical-align:top;padding:1px;margin-right:15px",
