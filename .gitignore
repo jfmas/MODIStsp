@@ -28,3 +28,6 @@ inst/ExtData/modis_sinusoidal_grid_world\.shx
 
 # Local Claude Code session data
 .claude/
+
+# Scripts personales con credenciales — no subir
+scripts_test/
